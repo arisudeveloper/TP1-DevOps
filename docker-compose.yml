@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: rickmorty-db
+    container_name: postgres-rickmorty
+    volumes:
+      - rickmorty-volume:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: postgres
+    restart: unless-stopped
+
+  api:
+    build: ./rickmorty-api
+    container_name: rickmorty-api
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/postgres
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+volumes:
+  rickmorty-volume:
